@@ -86,10 +86,27 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       width: min(1500px, calc(100% - 20px));
       margin: 14px auto 28px;
+      align-items: start;
+    }
+
+    .editor-top-panel {
+      width: 100%;
+    }
+
+    .editor-top-form {
+      display: grid;
+      gap: 8px;
+      padding: 10px 12px 12px;
+    }
+
+    .workspace-lower {
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
     }
 
@@ -117,6 +134,179 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-gutter: stable;
+    }
+
+    .workspace-lower > section:nth-child(2) {
+      min-width: 0;
+    }
+
+    .workspace-footer-tools {
+      display: grid;
+      grid-template-columns: minmax(260px, .8fr) minmax(420px, 1.2fr);
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(31, 41, 51, .08);
+    }
+
+    .global-tool-group {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .global-tool-title {
+      color: #334155;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .global-tool-group .btn,
+    .global-tool-group .page-structure-launch .btn {
+      min-height: 34px;
+      padding: 5px 8px;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .global-tool-group .field-help {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .global-tool-group .page-structure-launch {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .global-tool-group .compact-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .global-actions {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .global-actions .btn {
+      min-height: 34px;
+      padding: 5px 8px;
+      font-size: 12px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .editor-top-content {
+      display: grid;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .editor-top-content:empty {
+      display: none;
+    }
+
+    body.blocks-editor-active .editor-top-content {
+      display: none;
+    }
+
+    .editor-top-content > .editor-pane.active {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      align-items: start;
+    }
+
+    .editor-top-content > .editor-pane.active > .pane-title {
+      grid-column: 1 / -1;
+    }
+
+    .editor-top-content > .editor-pane.active > .section-box,
+    .editor-top-content > .editor-pane.active > .field,
+    .editor-top-content > .editor-pane.active > .page-structure-editor {
+      min-width: 0;
+    }
+
+    .editor-top-content > .editor-pane[data-editor-pane="header"] > .section-box,
+    .editor-top-content > .editor-pane[data-editor-pane="blocks"] > .section-box,
+    .editor-top-content > .editor-pane[data-editor-pane="design"] > .section-box,
+    .editor-top-content > .editor-pane[data-editor-pane="template"] > .section-box {
+      grid-column: 1 / -1;
+    }
+
+    .editor-top-content > .editor-pane.active > .section-box {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+    }
+
+    .editor-top-content > .editor-pane.active > .section-box > .compact-row,
+    .editor-top-content > .editor-pane.active > .section-box > .field-help,
+    .editor-top-content > .editor-pane.active > .section-box > .heading-style-sample {
+      grid-column: 1 / -1;
+    }
+
+    .editor-top-content .pane-title {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    .editor-top-content label {
+      font-size: 13px;
+    }
+
+    .editor-top-content input,
+    .editor-top-content select,
+    .editor-top-content textarea {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    .editor-top-content .btn {
+      min-height: 36px;
+      padding: 6px 9px;
+      font-size: 13px;
+    }
+
+    .editor-top-content .field-help,
+    .editor-top-content .easy-note {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .editor-blocks-content:empty {
+      display: none;
+    }
+
+    body:not(.blocks-editor-active) .workspace-lower {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body:not(.blocks-editor-active) .workspace-lower > .editor-panel {
+      display: none;
+    }
+
+    body:not(.blocks-editor-active) .workspace-lower > section:nth-child(2) {
+      grid-column: 1;
+    }
+
+    .blocks-editor-active .editor-blocks-content > .editor-pane.active {
+      display: grid;
     }
 
     .panel-head {
@@ -818,10 +1008,44 @@
 
     body.page-structure-window .workspace {
       display: block;
-      max-width: 1180px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
     }
 
-    body.page-structure-window .workspace > section:nth-child(2) {
+    body.page-structure-window .editor-top-panel {
+      min-height: calc(100vh - 78px);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.page-structure-window .editor-top-panel > .panel-head {
+      display: none;
+    }
+
+    body.page-structure-window .editor-top-form {
+      min-height: calc(100vh - 78px);
+      padding: 16px 24px 24px;
+    }
+
+    body.page-structure-window .editor-top-content {
+      min-height: calc(100vh - 110px);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    body.page-structure-window .editor-top-content > .editor-pane.active {
+      max-height: none;
+      overflow: visible;
+    }
+
+    body.page-structure-window .workspace-lower {
+      display: none;
+    }
+
+    body.page-structure-window .workspace-footer-tools {
       display: none;
     }
 
@@ -848,6 +1072,9 @@
 
     body.page-structure-window [data-editor-pane="page"] > .section-box {
       display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
     }
 
     body.page-structure-window [data-editor-pane="page"] > .section-box > *:not(#pageStructureEditor) {
@@ -857,6 +1084,38 @@
     body.page-structure-window [data-editor-pane="page"] > .section-box > #pageStructureEditor {
       display: grid;
       margin-top: 0;
+    }
+
+    body.page-structure-window [data-editor-pane="page"] > .section-box > #pageStructureEditor {
+      min-height: calc(100vh - 110px);
+      padding: 20px 24px;
+      border-radius: 8px;
+      align-content: start;
+    }
+
+    body.page-structure-window .page-structure-editor-title {
+      font-size: 16px;
+    }
+
+    body.page-structure-window .page-structure-editor .field-help,
+    body.page-structure-window .page-structure-editor .page-structure-head,
+    body.page-structure-window .page-structure-editor .page-structure-card-meta {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    body.page-structure-window .page-structure-editor .page-structure-card-title {
+      font-size: 14px;
+    }
+
+    body.page-structure-window .page-structure-editor .page-structure-grid {
+      gap: 8px;
+      align-content: start;
+      grid-auto-rows: max-content;
+    }
+
+    body.page-structure-window .page-structure-editor .page-structure-row {
+      align-items: start;
     }
 
     body.page-structure-window .editor-mode-switch,
@@ -870,21 +1129,33 @@
       overflow: visible;
     }
 
-    body.page-structure-window [data-editor-pane="page"] {
+    body.page-structure-window .editor-top-content > [data-editor-pane="page"] {
       display: block;
     }
 
     .easy-page-manager {
       display: grid;
-      gap: 8px;
-      padding: 10px;
+      gap: 6px;
+      padding: 8px;
       border: 1px solid #b9d8c6;
       border-radius: 8px;
       background: #fff;
     }
 
     .easy-page-tabs {
-      max-height: 320px;
+      max-height: 150px;
+    }
+
+    .editor-top-form .easy-page-tabs {
+      min-height: 72px;
+      max-height: 112px;
+      padding: 6px;
+    }
+
+    .editor-top-form .easy-page-tabs .page-tab {
+      min-height: 34px;
+      padding: 5px 8px;
+      font-size: 13px;
     }
 
     .export-actions {
@@ -905,11 +1176,11 @@
     .easy-page-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
 
     .easy-page-action {
-      min-height: 46px;
+      min-height: 38px;
       border: 2px solid rgba(36, 95, 67, .22);
       border-radius: 8px;
       background: #f8fbf9;
@@ -961,7 +1232,9 @@
     .block-tabs {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
 
     .block-tab {
@@ -996,14 +1269,53 @@
 
     .block-picker {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
 
     .block-panel-label {
       color: #475569;
       font-size: 13px;
       font-weight: 900;
+    }
+
+    .block-step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green-dark);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .block-step-title::before {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      content: attr(data-step);
+    }
+
+    .block-add-section {
+      background: #f7fbf8;
+      border-color: #b9d8c6;
+    }
+
+    .block-adjust-section {
+      background: #f8fafc;
+    }
+
+    .block-adjust-help {
+      color: #475569;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.55;
     }
 
     .range-value {
@@ -1014,6 +1326,8 @@
     }
 
     .block-pick {
+      flex: 0 0 auto;
+      width: auto;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: #fff;
@@ -1049,6 +1363,46 @@
     .added-blocks {
       display: grid;
       gap: 8px;
+    }
+
+    .added-block-selector {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      width: 100%;
+      padding: 2px 2px 8px;
+      scrollbar-width: thin;
+    }
+
+    .added-block-choice {
+      flex: 0 0 auto;
+      min-width: 150px;
+      min-height: 52px;
+      padding: 8px 12px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: #334155;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .added-block-choice.active {
+      border-color: var(--green);
+      background: var(--soft-green);
+      color: var(--green-dark);
+      box-shadow: 0 2px 0 rgba(36, 95, 67, .14);
+    }
+
+    .added-block-editor-label {
+      padding: 8px 10px;
+      border-left: 4px solid var(--green);
+      background: #fff;
+      color: var(--green-dark);
+      font-size: 15px;
+      font-weight: 900;
     }
 
     .added-block-item {
@@ -1180,7 +1534,7 @@
       flex-wrap: wrap;
       gap: 8px;
       margin: 0;
-      padding: 8px 12px;
+      padding: 6px 10px;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -1191,19 +1545,19 @@
     .editor-mode-tab {
       flex: 1 1 96px;
       min-width: max-content;
-      min-height: 44px;
+      min-height: 38px;
       border: 2px solid var(--line);
       border-radius: 999px;
       background: #eef4f8;
       color: #475569;
       font-weight: 900;
-      padding: 8px 16px;
+      padding: 6px 14px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: clip;
       word-break: keep-all;
       line-height: 1.15;
-      font-size: 16px;
+      font-size: 14px;
     }
 
     .editor-mode-tabs.detail-mode .editor-mode-tab {
@@ -1295,6 +1649,37 @@
       background: var(--soft-green);
     }
 
+    .editor-top-form .easy-shortcuts {
+      grid-template-columns: minmax(210px, 1fr) minmax(330px, 1.3fr) minmax(220px, .9fr);
+      align-items: start;
+      gap: 8px;
+      padding: 9px;
+    }
+
+    .editor-top-form .easy-shortcuts > .easy-title {
+      grid-column: 1 / -1;
+    }
+
+    .editor-top-form .easy-shortcuts > .easy-actions {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .editor-top-form .easy-shortcuts > .easy-hierarchy-settings {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+    }
+
+    .editor-top-form .easy-shortcuts > .easy-page-manager {
+      grid-column: 3;
+      grid-row: 2 / span 2;
+    }
+
+    .editor-top-form .easy-shortcuts > .easy-note {
+      grid-column: 1 / -1;
+    }
+
     .easy-shortcuts.hidden {
       display: none;
     }
@@ -1308,11 +1693,11 @@
     .easy-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
 
     .easy-action {
-      min-height: 44px;
+      min-height: 38px;
       border: 2px solid rgba(36, 95, 67, .22);
       border-radius: 8px;
       background: #fff;
@@ -1323,15 +1708,15 @@
 
     .easy-note {
       color: #475569;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     .easy-hierarchy-settings {
       display: grid;
-      gap: 8px;
-      padding: 10px;
+      gap: 6px;
+      padding: 8px;
       border: 1px solid rgba(36, 95, 67, .22);
       border-radius: 8px;
       background: rgba(255, 255, 255, .72);
@@ -1340,7 +1725,7 @@
     .easy-hierarchy-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
 
     .easy-hierarchy-grid label {
@@ -1353,8 +1738,8 @@
 
     .easy-hierarchy-grid select {
       min-width: 0;
-      padding: 8px 9px;
-      font-size: 13px;
+      padding: 6px 8px;
+      font-size: 12px;
     }
 
     @media (max-width: 620px) {
@@ -2723,6 +3108,14 @@
       margin-top: 14px;
     }
 
+    .code-panel.is-hidden {
+      display: none;
+    }
+
+    .source-code-toggle-row {
+      margin-top: 10px;
+    }
+
     .tabs {
       display: flex;
       gap: 8px;
@@ -2827,6 +3220,7 @@
 
     @media (max-width: 960px) {
       .workspace,
+      .workspace-lower,
       .cards,
       .feature-row,
       .feature-row.reverse,
@@ -2843,6 +3237,36 @@
 
       .editor-panel .form {
         overflow: visible;
+      }
+
+      .editor-top-form {
+        padding: 10px;
+      }
+
+      .editor-top-form .easy-shortcuts {
+        grid-template-columns: 1fr;
+      }
+
+      .editor-top-form .easy-shortcuts > .easy-title,
+      .editor-top-form .easy-shortcuts > .easy-actions,
+      .editor-top-form .easy-shortcuts > .easy-hierarchy-settings,
+      .editor-top-form .easy-shortcuts > .easy-page-manager,
+      .editor-top-form .easy-shortcuts > .easy-note {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .workspace-footer-tools {
+        grid-template-columns: 1fr;
+      }
+
+      .global-actions {
+        grid-column: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .global-tool-group .compact-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .editor-mode-tabs {
@@ -2903,9 +3327,9 @@
   </header>
 
   <main class="workspace">
-    <section class="panel editor-panel">
+    <section class="panel editor-top-panel">
       <div class="panel-head">はめ込む内容</div>
-      <div class="form">
+      <div class="editor-top-form">
         <div class="editor-mode-switch" id="editorModeSwitch">
           <button class="active" type="button" data-editor-mode="easy">かんたんモード</button>
           <button type="button" data-editor-mode="detail">詳細モード</button>
@@ -2953,7 +3377,7 @@
                 </select>
               </label>
             </div>
-            <div class="easy-note">簡単モードと詳細モードは同じ設定です。ページ内に表示する場合は、ボタンの大きさを小さくできます。</div>
+            <div class="easy-note">かんたん・詳細は同じ設定です。</div>
           </div>
           <div class="easy-page-manager">
             <div class="easy-title">ページを作る</div>
@@ -2963,7 +3387,7 @@
               <button class="easy-page-action danger" type="button" data-easy-page-action="delete">このページを削除</button>
             </div>
           </div>
-          <div class="easy-note">文字はプレビューを押して直接編集します。ボタンの文字を編集するときだけShiftキーを押しながら選びます。帯を押すと帯写真、見出しを押すと色や見出しの形を変えられます。写真やPDFは部品を追加してファイルを選びます。</div>
+          <div class="easy-note">文字はプレビューで編集します。写真・PDFは部品から追加します。</div>
         </div>
 
         <div class="editor-mode-tabs" id="editorModeTabs">
@@ -2973,6 +3397,14 @@
           <button class="editor-mode-tab" type="button" data-editor-tab="design">デザイン</button>
           <button class="editor-mode-tab" type="button" data-editor-tab="template">テンプレート</button>
         </div>
+        <div class="editor-top-content" id="editorTopContent"></div>
+      </div>
+    </section>
+
+    <div class="workspace-lower">
+    <section class="panel editor-panel">
+      <div class="form">
+        <div class="editor-blocks-content" id="editorBlocksContent"></div>
 
         <div class="editor-pane active" data-editor-pane="page">
           <div class="pane-title">ページの基本情報</div>
@@ -2984,15 +3416,11 @@
               <button class="btn secondary" id="addPageBtn" type="button">ページを追加</button>
               <button class="small-btn" id="deletePageBtn" type="button">このページを削除</button>
             </div>
-            <div class="page-structure-launch">
-              <button class="btn secondary" id="openPageStructureBtn" type="button">ページ構造を別タブで編集</button>
-              <div class="field-help">第1〜第3階層を親ごとのカードで確認できます。各カードから子ページを追加できます。</div>
-            </div>
             <section class="page-structure-editor" id="pageStructureEditor" hidden>
               <div class="page-structure-editor-head">
                 <div>
                   <div class="page-structure-editor-title">ページ構造を大きく編集</div>
-                  <div class="field-help">第1階層ごとに、下の階層を親ページ別に表示します。カードをつかんで順番を変えたり、「ここへ入れる」に置いて親を変えたりできます。</div>
+                  <div class="field-help">カードを動かして順番を変更し、「この下に追加」で子ページを作ります。</div>
                 </div>
                 <div class="compact-row">
                   <button class="small-btn" id="structureAddRootBtn" type="button">第1階層に追加</button>
@@ -3000,7 +3428,6 @@
                 </div>
               </div>
               <div class="page-structure-grid" id="pageStructureGrid"></div>
-              <div class="field-help">ページを選ぶと、元の作成画面もそのページに切り替わります。公開ページにはこの管理用の説明は表示されません。</div>
             </section>
             <div class="field is-hidden">
               <label for="pageTitle">このページ名</label>
@@ -3029,22 +3456,6 @@
             <textarea id="catchText">住みよいまちづくりのために、地域の情報をわかりやすくお届けします。</textarea>
           </div>
 
-          <div class="section-box">
-            <label>作りかけ保存・読み込み</label>
-            <div class="compact-row">
-              <button class="btn secondary" id="saveProjectBtn" type="button">設定ファイルを保存</button>
-              <button class="btn secondary" id="loadProjectBtn" type="button">設定ファイルを読み込む</button>
-            </div>
-            <div class="compact-row">
-              <button class="btn secondary" id="saveBaseBtn" type="button">今をベース保存</button>
-              <button class="btn secondary" id="loadBaseBtn" type="button">自分のベースに変更</button>
-            </div>
-            <input id="projectFileInput" type="file" accept="application/json,.json" hidden>
-            <input id="zipFileInput" type="file" accept=".zip,application/zip" hidden>
-            <input id="linkFileInput" type="file" accept="application/pdf,.pdf,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
-            <input id="blockPhotoInput" type="file" accept="image/*" hidden>
-            <input id="blockPhotoBatchInput" type="file" accept="image/*" multiple hidden>
-          </div>
         </div>
 
         <div class="editor-pane" data-editor-pane="header">
@@ -3090,12 +3501,10 @@
         </div>
 
         <div class="editor-pane" data-editor-pane="blocks">
-          <div class="pane-title">追加する部品と写真</div>
+          <div class="pane-title">部品</div>
           <div class="section-box optional-box" id="photoBox">
             <label>写真フォルダー</label>
-            <div class="status">PCの写真は自動でホームページ用に軽くします</div>
-            <div class="status">選んだ写真・PDFはサーバーへ送信しません。この画面内で処理してZIPに入れます。</div>
-            <div class="status">写真は「写真ブロック」を追加してまとめて入れます。1〜3列、1〜20行で並べられます。</div>
+            <div class="status">写真を選んで追加します。</div>
             <div class="photo-actions">
               <button class="btn secondary" id="choosePhotoFolderBtn" type="button">PCの写真フォルダーを選ぶ</button>
               <button class="small-btn" id="clearPhotoLibraryBtn" type="button">一覧クリア</button>
@@ -3110,12 +3519,16 @@
             <input id="photoZoom" type="hidden" value="100">
           </div>
 
-          <div class="section-box">
-            <label>この下に追加するブロック</label>
-            <div class="block-panel-label">1. 追加する部品を選ぶ</div>
+          <div class="section-box block-add-section">
+            <div class="block-step-title" data-step="1">部品を追加する</div>
+            <div class="block-adjust-help">追加する部品を選びます。</div>
             <div class="block-tabs" id="blockTabs"></div>
             <div class="block-picker" id="blockPicker"></div>
-            <div class="block-panel-label">2. 追加した部品の写真・PDF・配置を設定</div>
+          </div>
+
+          <div class="section-box block-adjust-section">
+            <div class="block-step-title" data-step="2">追加した部品を調整する</div>
+            <div class="block-adjust-help">追加した部品の内容を調整します。</div>
             <div class="added-blocks" id="addedBlocks"></div>
           </div>
 
@@ -3273,23 +3686,6 @@
           </div>
         </div>
 
-        <div class="button-row action-row">
-          <button class="btn primary" id="generateBtn" type="button">ソースを作る</button>
-        </div>
-
-        <div class="button-row">
-          <button class="btn secondary" id="copyHtmlBtn" type="button">表示中コードをコピー</button>
-          <button class="btn secondary" id="downloadHtmlBtn" type="button">このPCに保存</button>
-        </div>
-        <div class="button-row resume-row">
-          <button class="btn secondary" id="loadLocalProjectBtn" type="button">このPCから再開</button>
-          <button class="btn secondary" id="loadZipBtn" type="button">USBのZIPから再開</button>
-        </div>
-
-        <div class="export-actions">
-          <button class="btn primary" id="downloadZipBtn" type="button">USB用ZIPを保存（写真・PDF込み）</button>
-          <button class="btn secondary" id="downloadFtpZipBtn" type="button">FTP用ZIPを保存（FFFTP向け）</button>
-        </div>
       </div>
     </section>
 
@@ -3301,7 +3697,7 @@
         </div>
       </section>
 
-      <section class="panel code-panel">
+      <section class="panel code-panel is-hidden" id="codePanel">
         <div class="panel-head">吐き出されるソースコード</div>
         <div class="tabs">
           <button class="tab active" data-code-tab="html" type="button">index.html</button>
@@ -3311,6 +3707,43 @@
         <pre id="codeOutput"></pre>
       </section>
 
+    </section>
+    </div>
+
+    <section class="workspace-footer-tools" aria-label="全体の管理操作">
+      <div class="global-tool-group page-structure-tool-group">
+        <div class="global-tool-title">ページ全体の管理</div>
+        <div class="page-structure-launch">
+          <button class="btn secondary" id="openPageStructureBtn" type="button">ページ構造を別タブで編集</button>
+          <div class="field-help">第1〜第3階層を親ごとのカードで確認できます。各カードから子ページを追加できます。</div>
+        </div>
+      </div>
+
+      <div class="global-tool-group">
+        <div class="global-tool-title">作りかけ保存・読み込み</div>
+        <div class="compact-row">
+          <button class="btn secondary" id="saveProjectBtn" type="button">設定ファイルを保存</button>
+          <button class="btn secondary" id="loadProjectBtn" type="button">設定ファイルを読み込む</button>
+          <button class="btn secondary" id="saveBaseBtn" type="button">今をベース保存</button>
+          <button class="btn secondary" id="loadBaseBtn" type="button">自分のベースに変更</button>
+        </div>
+        <input id="projectFileInput" type="file" accept="application/json,.json" hidden>
+        <input id="zipFileInput" type="file" accept=".zip,application/zip" hidden>
+        <input id="linkFileInput" type="file" accept="application/pdf,.pdf,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
+        <input id="blockPhotoInput" type="file" accept="image/*" hidden>
+        <input id="blockPhotoBatchInput" type="file" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="global-actions">
+        <button class="btn primary" id="generateBtn" type="button">ソースを作る</button>
+        <button class="btn secondary" id="copyHtmlBtn" type="button">表示中コードをコピー</button>
+        <button class="btn secondary" id="downloadHtmlBtn" type="button">このPCに保存</button>
+        <button class="btn secondary" id="loadLocalProjectBtn" type="button">このPCから再開</button>
+        <button class="btn secondary" id="loadZipBtn" type="button">USBのZIPから再開</button>
+        <button class="btn primary" id="downloadZipBtn" type="button">USB用ZIPを保存</button>
+        <button class="btn secondary" id="downloadFtpZipBtn" type="button">FTP用ZIPを保存</button>
+        <button class="btn secondary" id="toggleCodeBtn" type="button" aria-expanded="false">ソースコードを見る</button>
+      </div>
     </section>
   </main>
 
@@ -3331,7 +3764,7 @@
     const state = {
       activeTab: "html",
       editorMode: "easy",
-      activeEditorTab: "page",
+      activeEditorTab: "blocks",
       activeBlockCategory: "basic",
       html: "",
       css: "",
@@ -3460,6 +3893,8 @@
       easyShortcuts: document.getElementById("easyShortcuts"),
       easyPageTabs: document.getElementById("easyPageTabs"),
       editorModeTabs: document.getElementById("editorModeTabs"),
+      editorTopContent: document.getElementById("editorTopContent"),
+      editorBlocksContent: document.getElementById("editorBlocksContent"),
       editorPanes: Array.from(document.querySelectorAll("[data-editor-pane]")),
       editorForm: document.querySelector(".editor-panel .form"),
       pageTabs: document.getElementById("pageTabs"),
@@ -3532,6 +3967,8 @@
       contactText: document.getElementById("contactText"),
       preview: document.getElementById("preview"),
       codeOutput: document.getElementById("codeOutput"),
+      toggleCodeBtn: document.getElementById("toggleCodeBtn"),
+      codePanel: document.getElementById("codePanel"),
       status: document.getElementById("status"),
       pdfLightbox: document.getElementById("pdfLightbox"),
       pdfLightboxFrame: document.getElementById("pdfLightboxFrame"),
@@ -3551,6 +3988,12 @@
 
     function applyEditorTab(tabId) {
       state.activeEditorTab = tabId || "page";
+      const activePane = els.editorPanes.find((pane) => pane.dataset.editorPane === state.activeEditorTab);
+      if (activePane) {
+        const isBlocks = state.activeEditorTab === "blocks";
+        (isBlocks ? els.editorBlocksContent : els.editorTopContent).appendChild(activePane);
+        document.body.classList.toggle("blocks-editor-active", isBlocks);
+      }
       els.editorModeTabs.querySelectorAll("[data-editor-tab]").forEach((button) => {
         button.classList.toggle("active", button.dataset.editorTab === state.activeEditorTab);
       });
@@ -4725,7 +5168,6 @@
           <div class="page-structure-row">
             <div class="page-structure-cell">
               ${pageStructureCardMarkup(root, 1)}
-              <div class="field-help">このカードは第1階層です。カード下の「上へ・下へ」またはカード同士のドラッグで、同じ階層の順番を変えられます。「この下に追加」は子ページを作る操作です。</div>
             </div>
             <div class="page-structure-cell">${childMarkup}</div>
             <div class="page-structure-cell">${grandchildMarkup}</div>
@@ -10109,7 +10551,9 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
       const url = `${window.location.href.split("#")[0]}#page-structure-editor`;
       const opened = window.open(url, "jichikai-page-structure-editor");
       if (!opened) {
-        els.status.textContent = "別タブが開けませんでした。ブラウザのポップアップ許可を確認してください";
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#page-structure-editor`);
+        showPageStructureEditor();
+        els.status.textContent = "別タブを開けないため、この画面にページ構造エディターを表示しました";
         return;
       }
       els.status.textContent = "ページ構造エディターを別タブで開きました";
@@ -10556,7 +11000,7 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         els.status.textContent = "ボタンの文字を編集できます。入力後に外を押すと反映します";
         return;
       }
-      if (editable && !editableLink) return;
+      if (editable && !editableLink && isPreviewTextEditGesture(event)) return;
       const pdfLink = event.target.closest("[data-pdf-preview]");
       if (pdfLink) {
         event.preventDefault();
@@ -10614,6 +11058,7 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         state.activeBlockId = blockId;
         state.activeNoticeIndex = -1;
         applyEditorTab("blocks");
+        renderAddedBlocks();
         updateNoticeSelection();
         syncPreviewSelection();
         scrollActiveBlockIntoView();
@@ -10658,6 +11103,21 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
     els.addedBlocks.addEventListener("focusin", activateAddedBlockFromEvent);
 
     els.addedBlocks.addEventListener("click", (event) => {
+      const selectBlockButton = event.target.closest("[data-select-added-block]");
+      if (selectBlockButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        const block = state.extraBlocks.find((item) => item.id === selectBlockButton.dataset.selectAddedBlock);
+        if (!block) return;
+        state.activeBlockId = block.id;
+        state.activeNoticeIndex = -1;
+        renderPhotoLibrary();
+        renderAddedBlocks();
+        render(true);
+        scrollActiveBlockIntoView();
+        els.status.textContent = "選んだ部品を下で調整できます";
+        return;
+      }
       activateAddedBlockFromEvent(event);
       const fileButton = event.target.closest("[data-choose-link-file]");
       if (fileButton) {
@@ -11122,6 +11582,13 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         document.querySelectorAll(".tab").forEach((item) => item.classList.toggle("active", item === tab));
         render();
       });
+    });
+
+    els.toggleCodeBtn?.addEventListener("click", () => {
+      const isHidden = els.codePanel.classList.toggle("is-hidden");
+      els.toggleCodeBtn.textContent = isHidden ? "ソースコードを見る" : "ソースコードを隠す";
+      els.toggleCodeBtn.setAttribute("aria-expanded", String(!isHidden));
+      if (!isHidden) els.codePanel.scrollIntoView({ block: "start", behavior: "smooth" });
     });
 
     document.querySelectorAll("input, textarea, select").forEach((input) => {
