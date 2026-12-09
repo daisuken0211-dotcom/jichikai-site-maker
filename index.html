@@ -219,7 +219,7 @@
       display: none;
     }
 
-    body.blocks-editor-active .editor-top-content {
+    body:not(.page-structure-window) .editor-top-content {
       display: none;
     }
 
@@ -293,20 +293,126 @@
       display: none;
     }
 
-    body:not(.blocks-editor-active) .workspace-lower {
-      grid-template-columns: minmax(0, 1fr);
+    body:not(.page-structure-window) .editor-panel > .form {
+      gap: 8px;
+      padding: 8px;
     }
 
-    body:not(.blocks-editor-active) .workspace-lower > .editor-panel {
-      display: none;
-    }
-
-    body:not(.blocks-editor-active) .workspace-lower > section:nth-child(2) {
-      grid-column: 1;
-    }
-
-    .blocks-editor-active .editor-blocks-content > .editor-pane.active {
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active {
       display: grid;
+      gap: 8px;
+      max-height: calc(100vh - 190px);
+      overflow-y: auto;
+      align-content: start;
+    }
+
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active > .pane-title {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active > .section-box,
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active > .field {
+      gap: 7px;
+      padding: 8px;
+    }
+
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active label,
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active .field-help,
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active .easy-note {
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active input,
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active select,
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active textarea {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active .btn,
+    body:not(.page-structure-window) .editor-blocks-content > .editor-pane.active .small-btn {
+      min-height: 32px;
+      padding: 5px 8px;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    /* Keep the block editor compact so the preview remains visible. */
+    body.blocks-editor-active .editor-panel > .form {
+      gap: 8px;
+      padding: 8px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content > .editor-pane.active {
+      gap: 7px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .pane-title {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .section-box {
+      gap: 6px;
+      padding: 7px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .block-step-title {
+      gap: 6px;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .block-step-title::before {
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .block-adjust-help,
+    body.blocks-editor-active .editor-blocks-content .block-panel-label,
+    body.blocks-editor-active .editor-blocks-content label {
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .block-tabs,
+    body.blocks-editor-active .editor-blocks-content .block-picker {
+      gap: 4px;
+      padding-bottom: 2px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .block-tab,
+    body.blocks-editor-active .editor-blocks-content .block-pick {
+      min-height: 30px;
+      padding: 4px 8px;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .added-blocks {
+      gap: 6px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .added-block-choice {
+      min-width: 116px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .added-block-editor-label {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    body.blocks-editor-active .editor-blocks-content .added-block-item {
+      gap: 6px;
+      padding: 6px;
+      font-size: 12px;
     }
 
     .panel-head {
@@ -1575,6 +1681,35 @@
       color: #fff;
       border-color: var(--green);
       box-shadow: 0 4px 0 rgba(36, 95, 67, .16);
+    }
+
+    body:not(.page-structure-window) .editor-top-form > .editor-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    body:not(.page-structure-window) .editor-top-form > .editor-mode-tabs .editor-mode-tab {
+      width: 100%;
+      min-width: 0;
+      min-height: 32px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    body:not(.page-structure-window) .editor-top-form > .editor-mode-tabs.detail-mode .editor-mode-tab {
+      min-height: 32px;
+      padding: 5px 9px;
+      font-size: 12px;
     }
 
     .editor-pane {
@@ -3397,6 +3532,7 @@
           <button class="editor-mode-tab" type="button" data-editor-tab="design">デザイン</button>
           <button class="editor-mode-tab" type="button" data-editor-tab="template">テンプレート</button>
         </div>
+
         <div class="editor-top-content" id="editorTopContent"></div>
       </div>
     </section>
@@ -3991,8 +4127,9 @@
       const activePane = els.editorPanes.find((pane) => pane.dataset.editorPane === state.activeEditorTab);
       if (activePane) {
         const isBlocks = state.activeEditorTab === "blocks";
-        (isBlocks ? els.editorBlocksContent : els.editorTopContent).appendChild(activePane);
-        document.body.classList.toggle("blocks-editor-active", isBlocks);
+        const isStructureWindow = document.body.classList.contains("page-structure-window");
+        (isStructureWindow ? els.editorTopContent : els.editorBlocksContent).appendChild(activePane);
+        document.body.classList.toggle("blocks-editor-active", !isStructureWindow && isBlocks);
       }
       els.editorModeTabs.querySelectorAll("[data-editor-tab]").forEach((button) => {
         button.classList.toggle("active", button.dataset.editorTab === state.activeEditorTab);
