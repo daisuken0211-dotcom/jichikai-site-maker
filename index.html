@@ -1683,9 +1683,10 @@
       box-shadow: 0 4px 0 rgba(36, 95, 67, .16);
     }
 
-    body:not(.page-structure-window) .editor-top-form > .editor-mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+    body:not(.page-structure-window) .editor-top-form > #editorModeTabs {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      flex-wrap: nowrap;
       gap: 4px;
       flex: 0 0 auto;
       margin: 0;
@@ -1695,7 +1696,7 @@
       box-shadow: none;
     }
 
-    body:not(.page-structure-window) .editor-top-form > .editor-mode-tabs .editor-mode-tab {
+    body:not(.page-structure-window) .editor-top-form > #editorModeTabs .editor-mode-tab {
       width: 100%;
       min-width: 0;
       min-height: 32px;
@@ -1706,7 +1707,7 @@
       line-height: 1.2;
     }
 
-    body:not(.page-structure-window) .editor-top-form > .editor-mode-tabs.detail-mode .editor-mode-tab {
+    body:not(.page-structure-window) .editor-top-form > #editorModeTabs.detail-mode .editor-mode-tab {
       min-height: 32px;
       padding: 5px 9px;
       font-size: 12px;
