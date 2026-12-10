@@ -618,7 +618,7 @@
 
     .photo-actions {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto auto;
       gap: 8px;
     }
 
@@ -742,8 +742,8 @@
 
     .photo-picked-row {
       display: grid;
-      grid-template-columns: 48px minmax(0, 1fr) auto;
-      align-items: center;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: start;
       gap: 7px;
       padding: 5px;
       border: 1px solid var(--line);
@@ -759,11 +759,18 @@
       background: #f1f5f3;
     }
 
+    .photo-picked-row > div:nth-child(2) {
+      min-width: 0;
+    }
+
     .photo-picked-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      justify-content: flex-end;
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      padding-top: 5px;
+      border-top: 1px solid #e2e8f0;
     }
 
     .photo-picked-actions .small-btn {
@@ -1374,11 +1381,23 @@
     }
 
     .block-picker {
+      position: relative;
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+      overflow: visible;
+      margin: 8px 0 0 18px;
+      border-top: 2px solid #cbd5e1;
+      padding: 10px 0 4px 12px;
+    }
+
+    .block-picker::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: -2px;
+      height: 14px;
+      border-left: 2px solid #cbd5e1;
     }
 
     .block-panel-label {
@@ -1432,7 +1451,7 @@
     }
 
     .block-pick {
-      flex: 0 0 auto;
+      flex: 0 1 auto;
       width: auto;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -1442,6 +1461,9 @@
       min-height: 36px;
       padding: 6px 12px;
       text-align: center;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .is-hidden {
@@ -1520,6 +1542,12 @@
       padding: 8px;
       background: #fff;
       font-weight: 800;
+    }
+
+    .added-block-item + .added-block-item {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 4px solid #111827;
     }
 
     .added-block-item.active {
@@ -2654,6 +2682,28 @@
     .photo-gallery .hero-photo {
       min-height: 210px;
       height: var(--photo-frame-height, clamp(180px, 34vw, 420px));
+      position: relative;
+    }
+
+    .photo-preview-index {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid #111827;
+      color: #111827;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+      pointer-events: none;
     }
 
     .photo-gallery .photo-item {
@@ -3593,6 +3643,14 @@
             <textarea id="catchText">住みよいまちづくりのために、地域の情報をわかりやすくお届けします。</textarea>
           </div>
 
+          <div class="global-tool-group page-structure-tool-group">
+            <div class="global-tool-title">ページ全体の管理</div>
+            <div class="page-structure-launch">
+              <button class="btn secondary" id="openPageStructureBtn" type="button">ページ構造を別タブで編集</button>
+              <div class="field-help">第1〜第3階層を親ごとのカードで確認できます。各カードから子ページを追加できます。</div>
+            </div>
+          </div>
+
         </div>
 
         <div class="editor-pane" data-editor-pane="header">
@@ -3631,7 +3689,10 @@
             <label>帯写真 拡大
               <input id="headerPhotoZoom" type="range" min="100" max="180" value="100">
             </label>
-            <button class="btn secondary" id="chooseHeaderPhotoBtn" type="button">帯写真をファイルから選ぶ</button>
+            <div class="photo-actions">
+              <button class="btn secondary" id="chooseHeaderPhotoBtn" type="button">帯写真をファイルから選ぶ</button>
+              <button class="small-btn" id="chooseHeaderDriveBtn" type="button">Google Driveから選ぶ</button>
+            </div>
             <input id="headerPhotoInput" type="file" accept="image/*" hidden>
             <input id="headerPhotoUrl" placeholder="帯写真URL または下の写真一覧から帯写真を選択">
           </div>
@@ -3644,6 +3705,7 @@
             <div class="status">写真を選んで追加します。</div>
             <div class="photo-actions">
               <button class="btn secondary" id="choosePhotoFolderBtn" type="button">PCの写真フォルダーを選ぶ</button>
+              <button class="small-btn" id="choosePhotoDriveBtn" type="button">Google Driveから選ぶ</button>
               <button class="small-btn" id="clearPhotoLibraryBtn" type="button">一覧クリア</button>
             </div>
             <input id="photoFolderInput" type="file" accept="image/*" multiple webkitdirectory hidden>
@@ -3848,14 +3910,6 @@
     </div>
 
     <section class="workspace-footer-tools" aria-label="全体の管理操作">
-      <div class="global-tool-group page-structure-tool-group">
-        <div class="global-tool-title">ページ全体の管理</div>
-        <div class="page-structure-launch">
-          <button class="btn secondary" id="openPageStructureBtn" type="button">ページ構造を別タブで編集</button>
-          <div class="field-help">第1〜第3階層を親ごとのカードで確認できます。各カードから子ページを追加できます。</div>
-        </div>
-      </div>
-
       <div class="global-tool-group">
         <div class="global-tool-title">作りかけ保存・読み込み</div>
         <div class="compact-row">
@@ -3932,6 +3986,7 @@
       pendingLinkFileTarget: null,
       pendingBlockPhotoTarget: null,
       pendingBlockPhotoBatchTarget: null,
+      pendingGoogleDriveTarget: null,
       activeTableCell: { blockId: "", row: 0, col: 0 }
     };
 
@@ -3951,6 +4006,15 @@
       apiUrl: "https://sakuma-farm-homepage-auth.sakuma-farm-jichikai.workers.dev/check-code",
       appId: "jichikai-site-maker"
     };
+    const googleDriveAppConfig = Object.freeze(window.JICHIKAI_GOOGLE_DRIVE_CONFIG || {
+      clientId: "",
+      apiKey: "",
+      appId: ""
+    });
+    const MAX_PHOTO_ROWS = 30;
+    const MAX_PHOTO_SLOTS = 90;
+    let googleDriveLibrariesPromise = null;
+    let googleDriveAccessToken = "";
     const customBaseStorageKey = "sakuma-jichikai-site-maker-base";
     const pageStructureStorageKey = "sakuma-jichikai-page-structure";
     const pageStructureMaxDepth = 3;
@@ -4068,6 +4132,7 @@
       headerPhotoY: document.getElementById("headerPhotoY"),
       headerPhotoZoom: document.getElementById("headerPhotoZoom"),
       chooseHeaderPhotoBtn: document.getElementById("chooseHeaderPhotoBtn"),
+      chooseHeaderDriveBtn: document.getElementById("chooseHeaderDriveBtn"),
       headerPhotoInput: document.getElementById("headerPhotoInput"),
       headerPhotoUrl: document.getElementById("headerPhotoUrl"),
       themeSwatches: document.getElementById("themeSwatches"),
@@ -4091,6 +4156,7 @@
       photoY: document.getElementById("photoY"),
       photoZoom: document.getElementById("photoZoom"),
       choosePhotoFolderBtn: document.getElementById("choosePhotoFolderBtn"),
+      choosePhotoDriveBtn: document.getElementById("choosePhotoDriveBtn"),
       clearPhotoLibraryBtn: document.getElementById("clearPhotoLibraryBtn"),
       photoFolderInput: document.getElementById("photoFolderInput"),
       photoLibrary: document.getElementById("photoLibrary"),
@@ -4303,6 +4369,8 @@
         linkDescriptions: ["", "", ""],
         showHeading: !["photo", "map", "photoTextLeft", "textPhotoRight"].includes(type),
         showText: true,
+        showPdfTitle: true,
+        showPdfDescription: true,
         pdfThumbSize: "small"
       };
     }
@@ -5615,6 +5683,125 @@
       });
     }
 
+    function loadExternalScript(src, globalName) {
+      if (window[globalName]) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const existing = document.querySelector(`script[src="${src}"]`);
+        if (existing) {
+          existing.addEventListener("load", resolve, { once: true });
+          existing.addEventListener("error", reject, { once: true });
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("Google Driveの読み込みに失敗しました"));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function prepareGoogleDrivePicker() {
+      if (!googleDriveAppConfig.clientId || !googleDriveAppConfig.apiKey) {
+        throw new Error("Google Drive連携の共通設定がまだありません");
+      }
+      if (!googleDriveLibrariesPromise) {
+        googleDriveLibrariesPromise = Promise.all([
+          loadExternalScript("https://accounts.google.com/gsi/client", "google"),
+          loadExternalScript("https://apis.google.com/js/api.js", "gapi")
+        ]).then(() => new Promise((resolve) => window.gapi.load("picker", resolve)));
+      }
+      await googleDriveLibrariesPromise;
+    }
+
+    function requestGoogleDriveAccessToken() {
+      return new Promise((resolve, reject) => {
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: googleDriveAppConfig.clientId,
+          scope: "https://www.googleapis.com/auth/drive.file",
+          callback: (response) => {
+            if (response.error) {
+              reject(new Error("Google Driveへのログインを完了できませんでした"));
+              return;
+            }
+            googleDriveAccessToken = response.access_token || "";
+            if (!googleDriveAccessToken) {
+              reject(new Error("Google Driveの認証情報を受け取れませんでした"));
+              return;
+            }
+            resolve(googleDriveAccessToken);
+          },
+          error_callback: () => reject(new Error("Google Driveのログイン画面を開けませんでした"))
+        });
+        tokenClient.requestAccessToken({ prompt: googleDriveAccessToken ? "" : "consent" });
+      });
+    }
+
+    async function fetchGoogleDriveFile(document, accessToken) {
+      const response = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(document.id)}?alt=media`, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!response.ok) throw new Error("Google Driveのファイルを読み込めませんでした");
+      const blob = await response.blob();
+      return new File([blob], document.name || "Google Driveのファイル", {
+        type: blob.type || document.mimeType || "application/octet-stream"
+      });
+    }
+
+    async function openGoogleDrivePicker(mode, target = null) {
+      state.pendingGoogleDriveTarget = { mode, target };
+      try {
+        els.status.textContent = "Googleにログインしています";
+        await prepareGoogleDrivePicker();
+        const accessToken = await requestGoogleDriveAccessToken();
+        const imageTypes = "image/jpeg,image/png,image/webp,image/gif";
+        const view = new window.google.picker.DocsView()
+          .setIncludeFolders(false)
+          .setSelectFolderEnabled(false)
+          .setMimeTypes(mode === "link" ? `${imageTypes},application/pdf` : imageTypes);
+        const pickerBuilder = new window.google.picker.PickerBuilder()
+          .enableFeature(window.google.picker.Feature.MULTISELECT_ENABLED)
+          .setDeveloperKey(googleDriveAppConfig.apiKey)
+          .setOAuthToken(accessToken)
+          .setOrigin(`${window.location.protocol}//${window.location.host}`)
+          .addView(view)
+          .setCallback(async (data) => {
+            if (data.action !== "picked") return;
+            const selected = data.docs || [];
+            const pending = state.pendingGoogleDriveTarget;
+            state.pendingGoogleDriveTarget = null;
+            if (!pending || !selected.length) return;
+            try {
+              els.status.textContent = "Google Driveからファイルを読み込んでいます";
+              const files = await Promise.all(selected.map((document) => fetchGoogleDriveFile(document, accessToken)));
+              if (pending.mode === "library") {
+                await loadLocalPhotoFiles(files);
+              } else if (pending.mode === "batch") {
+                await applyPhotoFilesToBlock(files, pending.target, { autoSize: Boolean(pending.target?.autoSize) });
+              } else if (pending.mode === "header") {
+                const compressed = await compressImageForHomepage(files[0]);
+                setHeaderPhoto(compressed.dataUrl);
+                els.status.textContent = "Google Driveの写真を帯写真に入れました";
+              } else if (pending.mode === "link") {
+                const file = files[0];
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                state.pendingLinkFileTarget = pending.target;
+                els.linkFileInput.files = transfer.files;
+                els.linkFileInput.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+            } catch (error) {
+              els.status.textContent = error.message || "Google Driveのファイルを読み込めませんでした";
+            }
+          });
+        if (googleDriveAppConfig.appId) pickerBuilder.setAppId(googleDriveAppConfig.appId);
+        pickerBuilder.build().setVisible(true);
+      } catch (error) {
+        state.pendingGoogleDriveTarget = null;
+        els.status.textContent = error.message || "Google Driveを開けませんでした";
+      }
+    }
+
     function blobAsDataUrl(blob) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -5794,7 +5981,7 @@
     async function applyPhotoFilesToBlock(fileList, target, options = {}) {
       const files = Array.from(fileList || [])
         .filter((file) => file.type.startsWith("image/"))
-        .slice(0, 60);
+        .slice(0, MAX_PHOTO_SLOTS);
       if (!files.length || !target) return;
       const block = state.extraBlocks[target.blockIndex];
       if (!block) return;
@@ -5803,7 +5990,7 @@
       const shouldAutoSize = Boolean(options.autoSize) || (!selectedExisting && !Number(block.photoColumns) && !Number(block.photoRows));
       if (shouldAutoSize) {
         block.photoColumns = Math.min(3, Math.max(1, files.length));
-        block.photoRows = Math.min(20, Math.max(1, Math.ceil(files.length / block.photoColumns)));
+        block.photoRows = Math.min(MAX_PHOTO_ROWS, Math.max(1, Math.ceil(files.length / block.photoColumns)));
       }
       const capacity = blockPhotoCapacity(block);
       const selectedFiles = files.slice(0, capacity);
@@ -5814,9 +6001,9 @@
       }
       const instantUrls = await Promise.all(selectedFiles.map((file) => readFileAsDataUrl(file)));
       if (!isCurrentPhotoUpload(block, uploadToken)) return;
-      block.photoUrls = instantUrls.concat(Array(60 - instantUrls.length).fill(""));
-      block.photoNames = selectedFiles.map((file) => file.name).concat(Array(60 - selectedFiles.length).fill(""));
-      block.photoCaptions = Array(60).fill("");
+      block.photoUrls = instantUrls.concat(Array(MAX_PHOTO_SLOTS - instantUrls.length).fill(""));
+      block.photoNames = selectedFiles.map((file) => file.name).concat(Array(MAX_PHOTO_SLOTS - selectedFiles.length).fill(""));
+      block.photoCaptions = Array(MAX_PHOTO_SLOTS).fill("");
       block.photoCount = selectedFiles.length || 1;
       block.showHeading = block.showHeading === true;
       state.activeBlockId = block.id;
@@ -5834,8 +6021,8 @@
         }
       }));
       if (!isCurrentPhotoUpload(block, uploadToken)) return;
-      block.photoUrls = compressed.map((photo) => photo.dataUrl || photo.fallback).concat(Array(60 - compressed.length).fill(""));
-      block.photoNames = selectedFiles.map((file) => file.name).concat(Array(60 - selectedFiles.length).fill(""));
+      block.photoUrls = compressed.map((photo) => photo.dataUrl || photo.fallback).concat(Array(MAX_PHOTO_SLOTS - compressed.length).fill(""));
+      block.photoNames = selectedFiles.map((file) => file.name).concat(Array(MAX_PHOTO_SLOTS - selectedFiles.length).fill(""));
       renderPhotoLibrary();
       renderAddedBlocks();
       render(true);
@@ -6581,7 +6768,7 @@
 
     function blockPhotoRows(block) {
       const configured = Number(block?.photoRows);
-      if (configured >= 1 && configured <= 20) return configured;
+      if (configured >= 1 && configured <= MAX_PHOTO_ROWS) return configured;
       return 1;
     }
 
@@ -6645,7 +6832,8 @@
             const captionMarkup = caption
               ? `<figcaption class="photo-caption"${previewEditAttr("block", "photoCaption", adjust?.id || "", index)}>${escapeHtml(caption).replace(/\n/g, "<br>")}</figcaption>`
               : "";
-            return `<figure class="photo-item"><div class="hero-photo${adjustableClass}"${adjustAttr(index)}><img class="photo-view-image" data-photo-view="1" src="${escapeHtml(url)}" alt="${siteName}の写真 ${index + 1}"${photoStyleAttrs(adjust, index)}></div>${captionMarkup}</figure>`;
+            const previewIndex = state.isPreviewRendering ? `<span class="photo-preview-index" aria-hidden="true">${index + 1}</span>` : "";
+            return `<figure class="photo-item"><div class="hero-photo${adjustableClass}"${adjustAttr(index)}>${previewIndex}<img class="photo-view-image" data-photo-view="1" src="${escapeHtml(url)}" alt="${siteName}の写真 ${index + 1}"${photoStyleAttrs(adjust, index)}></div>${captionMarkup}</figure>`;
           }).join("")}
         </div>
       `;
@@ -6660,8 +6848,8 @@
       const compactArray = (key) => {
         const source = Array.isArray(block[key]) ? block[key] : [];
         block[key] = selectedIndexes.map((index) => source[index] || "")
-          .concat(Array(Math.max(0, 60 - selectedIndexes.length)).fill(""))
-          .slice(0, 60);
+          .concat(Array(Math.max(0, MAX_PHOTO_SLOTS - selectedIndexes.length)).fill(""))
+          .slice(0, MAX_PHOTO_SLOTS);
       };
       compactArray("photoUrls");
       compactArray("photoNames");
@@ -6937,7 +7125,9 @@
         ? context.fileMap.get(rawSource) || rawSource
         : rawSource;
       const title = String(link?.text || link?.fileName || "PDFを見る").trim() || "PDFを見る";
-      const description = context.block?.showText === false ? "" : String(context.block?.linkDescriptions?.[linkIndex] || "").trim();
+      const showTitle = context.block?.showPdfTitle !== false;
+      const showDescription = context.block?.showPdfDescription !== false && context.block?.showText !== false;
+      const description = showDescription ? String(context.block?.linkDescriptions?.[linkIndex] || "").trim() : "";
       const sourceAttr = escapeHtml(source);
       const thumbnailSrc = context.exported ? escapeHtml(pdfSourceWithFirstPage(source)) : "about:blank";
       const thumbnailData = context.exported ? "" : ` data-pdf-thumb-source="${sourceAttr}"`;
@@ -6946,7 +7136,7 @@
           <iframe src="${thumbnailSrc}"${thumbnailData} title="${escapeHtml(title)}" loading="lazy"></iframe>
           <span class="pdf-thumb-hitarea">クリックで拡大<br>ダブルクリックでPDF本体を開く</span>
         </span>
-        <span class="pdf-card-title"${previewEditAttr("block", "linkText", context.block?.id || "", linkIndex)}>${escapeHtml(title)}</span>
+        ${showTitle ? `<span class="pdf-card-title"${previewEditAttr("block", "linkText", context.block?.id || "", linkIndex)}>${escapeHtml(title)}</span>` : ""}
         ${description ? `<span class="pdf-card-description"${previewEditAttr("block", "linkDescription", context.block?.id || "", linkIndex)}>${escapeHtml(description).replace(/\n/g, "<br>")}</span>` : ""}
       </a>`;
     }
@@ -7271,6 +7461,7 @@
                         <div class="field-help">写真を1〜60枚まとめて選べます。2枚なら2枚、3枚なら3枚を一度に表示します。</div>
                         <div class="photo-slot-row three">
                           <button class="btn secondary" type="button" data-choose-block-photos="${index}">写真をまとめて選ぶ</button>
+                          <button class="btn secondary" type="button" data-choose-drive-photos="${index}">Google Driveから選ぶ</button>
                           <button class="btn secondary" type="button" data-add-one-block-photo="${index}">写真を1枚追加</button>
                           <button class="btn secondary" type="button" data-reverse-block-photos="${index}">順番を逆にする</button>
                         </div>
@@ -7281,7 +7472,7 @@
                         </label>
                         <label>縦の行数
                           <select data-block-field="${index}:photoRows">
-                            ${Array.from({ length: 20 }, (_, value) => value + 1).map((value) => `<option value="${value}" ${blockPhotoRows(block) === value ? "selected" : ""}>${value}行</option>`).join("")}
+                            ${Array.from({ length: MAX_PHOTO_ROWS }, (_, value) => value + 1).map((value) => `<option value="${value}" ${blockPhotoRows(block) === value ? "selected" : ""}>${value}行</option>`).join("")}
                           </select>
                         </label>
                         <div class="field-help">${blockPhotoCapacity(block)}枚まで入ります。順番は下の「上へ」「下へ」で変更できます。</div>
@@ -7302,6 +7493,7 @@
                               <button class="small-btn" type="button" data-move-block-photo="${index}:${photoIndex}:up">上へ</button>
                               <button class="small-btn" type="button" data-move-block-photo="${index}:${photoIndex}:down">下へ</button>
                               <button class="small-btn" type="button" data-choose-block-photo="${index}:${photoIndex}">差し替え</button>
+                              <button class="small-btn danger" type="button" data-remove-block-photo="${index}:${photoIndex}">削除</button>
                               <button class="small-btn" type="button" data-reset-block-photo="${index}:${photoIndex}">全体表示</button>
                             </div>
                           </div>
@@ -7323,7 +7515,12 @@
                         ${block.photoLinkFileName ? `<div class="photo-choice-meta">選択中: ${escapeHtml(block.photoLinkFileName)}</div>` : ""}
                       </div>
                     ` : ""}
-                    ${needsPhotoContent || block.type === "pdfLinks" ? `
+                    ${block.type === "pdfLinks" ? `
+                      <label class="check-row"><input type="checkbox" data-block-field="${index}:showHeading" ${block.showHeading !== false ? "checked" : ""}> 部品の見出しを表示する</label>
+                      <label class="check-row"><input type="checkbox" data-block-field="${index}:showText" ${block.showText !== false ? "checked" : ""}> 部品の説明を表示する</label>
+                      <label class="check-row"><input type="checkbox" data-block-field="${index}:showPdfTitle" ${block.showPdfTitle !== false ? "checked" : ""}> PDFの上の文字を表示する</label>
+                      <label class="check-row"><input type="checkbox" data-block-field="${index}:showPdfDescription" ${block.showPdfDescription !== false ? "checked" : ""}> PDFの下の説明を表示する</label>
+                    ` : needsPhotoContent ? `
                       <label class="check-row"><input type="checkbox" data-block-field="${index}:showHeading" ${block.showHeading !== false ? "checked" : ""}> 見出しを表示する</label>
                       <label class="check-row"><input type="checkbox" data-block-field="${index}:showText" ${block.showText !== false ? "checked" : ""}> 本文・コメントを表示する</label>
                     ` : ""}
@@ -7350,7 +7547,9 @@
                     ` : ""}
                     ${needsLinks ? (block.links || []).slice(0, block.type === "pdfLinks" ? pdfLinkLimit(block) : 3).map((link, linkIndex) => `
                       <div class="link-grid">
-                        <button class="small-btn" type="button" data-choose-link-file="${index}:links.${linkIndex}">PDF・リンク${linkIndex + 1}のファイルを選ぶ</button>
+                        <button class="small-btn" type="button" data-choose-link-file="${index}:links.${linkIndex}">${block.type === "pdfLinks" ? `PDF${linkIndex + 1}` : `リンク${linkIndex + 1}`}のファイルを選ぶ</button>
+                        <button class="small-btn" type="button" data-choose-drive-file="${index}:links.${linkIndex}">Google Driveから選ぶ</button>
+                        <button class="small-btn danger" type="button" data-remove-block-link="${index}:${linkIndex}">${block.type === "pdfLinks" ? `PDF${linkIndex + 1}を削除` : `リンク${linkIndex + 1}を削除`}</button>
                         ${link.fileName ? `<div class="photo-choice-meta">選択中: ${escapeHtml(link.fileName)}</div>` : ""}
                       </div>
                     `).join("") : ""}
@@ -10531,6 +10730,7 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
       }
     });
     els.chooseHeaderPhotoBtn.addEventListener("click", () => els.headerPhotoInput.click());
+    els.chooseHeaderDriveBtn.addEventListener("click", () => openGoogleDrivePicker("header"));
     els.headerPhotoInput.addEventListener("change", async () => {
       const file = els.headerPhotoInput.files?.[0];
       if (!file) return;
@@ -10546,6 +10746,7 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
       }
     });
     els.choosePhotoFolderBtn.addEventListener("click", () => els.photoFolderInput.click());
+    els.choosePhotoDriveBtn.addEventListener("click", () => openGoogleDrivePicker("library"));
     els.clearPhotoLibraryBtn.addEventListener("click", () => {
       state.localPhotos = [];
       renderPhotoLibrary();
@@ -10821,8 +11022,30 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
     });
 
     function scrollActiveBlockIntoView() {
-      const item = els.addedBlocks.querySelector(`[data-added-block-id="${CSS.escape(state.activeBlockId)}"]`);
-      if (item) item.scrollIntoView({ block: "center", behavior: "smooth" });
+      const moveToActiveBlock = () => {
+        const item = els.addedBlocks.querySelector(`[data-added-block-id="${CSS.escape(state.activeBlockId)}"]`);
+        if (!item) return;
+        const anchor = item.querySelector(".added-block-title") || item;
+        const scrollContainer = els.editorForm?.contains(item) ? els.editorForm : item.closest(".form");
+        if (!scrollContainer || scrollContainer.scrollHeight <= scrollContainer.clientHeight + 1) {
+          anchor.scrollIntoView({ block: "start", behavior: "smooth" });
+          return;
+        }
+        const anchorRect = anchor.getBoundingClientRect();
+        const containerRect = scrollContainer.getBoundingClientRect();
+        const targetTop = scrollContainer.scrollTop
+          + anchorRect.top
+          - containerRect.top
+          - 12;
+        const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight);
+        scrollContainer.scrollTo({
+          top: Math.max(0, Math.min(targetTop, maxScrollTop)),
+          behavior: "smooth"
+        });
+      };
+
+      // Wait for the rebuilt card and auto-sized fields to settle before measuring it.
+      requestAnimationFrame(() => requestAnimationFrame(moveToActiveBlock));
     }
 
     function syncPreviewSelection() {
@@ -10836,6 +11059,19 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
       els.addedBlocks.querySelectorAll("[data-added-block-id]").forEach((item) => {
         item.classList.toggle("active", item.dataset.addedBlockId === state.activeBlockId);
       });
+    }
+
+    function activatePreviewBlock(blockId) {
+      if (!blockId || !state.extraBlocks.some((block) => block.id === blockId)) return false;
+      state.activeBlockId = blockId;
+      state.activeNoticeIndex = -1;
+      applyEditorTab("blocks");
+      renderAddedBlocks();
+      updateNoticeSelection();
+      syncPreviewSelection();
+      scrollActiveBlockIntoView();
+      els.status.textContent = "プレビューで選んだ部品を左で編集できます";
+      return true;
     }
 
     function updateNoticeSelection() {
@@ -11146,6 +11382,13 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         return;
       }
 
+      const previewBlock = event.target.closest("[data-preview-block-id]");
+      if (previewBlock && !isPreviewTextEditGesture(event)) {
+        event.preventDefault();
+        activatePreviewBlock(previewBlock.dataset.previewBlockId);
+        return;
+      }
+
       const link = event.target.closest(".site-nav a, .page-link-button, .hierarchy-nav a, .child-page-card, .archive-link");
       if (link) {
         const href = link.getAttribute("href") || "";
@@ -11171,14 +11414,20 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
       }
 
       const previewHeading = event.target.closest("h2");
-      if (previewHeading && state.editorMode === "easy") {
+      if (previewHeading) {
         const previewBlock = previewHeading.closest("[data-preview-block-id]");
-        if (previewBlock) state.activeBlockId = previewBlock.dataset.previewBlockId;
-        state.activeNoticeIndex = -1;
-        applyEditorTab("design");
-        syncPreviewSelection();
-        els.status.textContent = "見出しの色や形を左で変えられます";
-        return;
+        if (previewBlock && !isPreviewTextEditGesture(event)) {
+          activatePreviewBlock(previewBlock.dataset.previewBlockId);
+          return;
+        }
+        if (state.editorMode === "easy") {
+          if (previewBlock) state.activeBlockId = previewBlock.dataset.previewBlockId;
+          state.activeNoticeIndex = -1;
+          applyEditorTab("design");
+          syncPreviewSelection();
+          els.status.textContent = "見出しの色や形を左で変えられます";
+          return;
+        }
       }
 
       const previewNotice = event.target.closest("[data-preview-target='notice']");
@@ -11188,19 +11437,9 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         return;
       }
 
-      const previewBlock = event.target.closest("[data-preview-block-id]");
       if (previewBlock) {
         event.preventDefault();
-        const blockId = previewBlock.dataset.previewBlockId;
-        if (!state.extraBlocks.some((block) => block.id === blockId)) return;
-        state.activeBlockId = blockId;
-        state.activeNoticeIndex = -1;
-        applyEditorTab("blocks");
-        renderAddedBlocks();
-        updateNoticeSelection();
-        syncPreviewSelection();
-        scrollActiveBlockIntoView();
-        els.status.textContent = "プレビューで選んだ部品を左で編集できます";
+        activatePreviewBlock(previewBlock.dataset.previewBlockId);
         return;
       }
 
@@ -11257,6 +11496,24 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         return;
       }
       activateAddedBlockFromEvent(event);
+      const removeLinkButton = event.target.closest("[data-remove-block-link]");
+      if (removeLinkButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        const [indexText, linkIndexText] = removeLinkButton.dataset.removeBlockLink.split(":");
+        const block = state.extraBlocks[Number(indexText)];
+        const linkIndex = Number(linkIndexText);
+        const link = block?.links?.[linkIndex];
+        if (!block || !link) return;
+        block.links[linkIndex] = { text: "", url: "", fileName: "" };
+        block.linkDescriptions = Array.isArray(block.linkDescriptions) ? block.linkDescriptions : ["", "", ""];
+        block.linkDescriptions[linkIndex] = "";
+        state.activeBlockId = block.id;
+        renderAddedBlocks();
+        render(true);
+        els.status.textContent = `PDF${linkIndex + 1}を削除しました`;
+        return;
+      }
       const fileButton = event.target.closest("[data-choose-link-file]");
       if (fileButton) {
         event.preventDefault();
@@ -11267,6 +11524,14 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         els.linkFileInput.click();
         return;
       }
+      const driveButton = event.target.closest("[data-choose-drive-file]");
+      if (driveButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        const [indexText, target] = driveButton.dataset.chooseDriveFile.split(":");
+        openGoogleDrivePicker("link", { blockIndex: Number(indexText), target });
+        return;
+      }
       const batchPhotoButton = event.target.closest("[data-choose-block-photos]");
       if (batchPhotoButton) {
         event.preventDefault();
@@ -11274,6 +11539,16 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         state.pendingBlockPhotoBatchTarget = { blockIndex: Number(batchPhotoButton.dataset.chooseBlockPhotos), autoSize: false };
         els.blockPhotoBatchInput.value = "";
         els.blockPhotoBatchInput.click();
+        return;
+      }
+      const drivePhotoButton = event.target.closest("[data-choose-drive-photos]");
+      if (drivePhotoButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        openGoogleDrivePicker("batch", {
+          blockIndex: Number(drivePhotoButton.dataset.chooseDrivePhotos),
+          autoSize: false
+        });
         return;
       }
       const addOnePhotoButton = event.target.closest("[data-add-one-block-photo]");
@@ -11303,14 +11578,48 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         const reversedUrls = selectedIndexes.map((photoIndex) => urls[photoIndex]).reverse();
         const reversedNames = selectedIndexes.map((photoIndex) => names[photoIndex] || "").reverse();
         const reversedCaptions = selectedIndexes.map((photoIndex) => captions[photoIndex] || "").reverse();
-        block.photoUrls = reversedUrls.concat(Array(60 - reversedUrls.length).fill(""));
-        block.photoNames = reversedNames.concat(Array(60 - reversedNames.length).fill(""));
-        block.photoCaptions = reversedCaptions.concat(Array(60 - reversedCaptions.length).fill(""));
+        block.photoUrls = reversedUrls.concat(Array(MAX_PHOTO_SLOTS - reversedUrls.length).fill(""));
+        block.photoNames = reversedNames.concat(Array(MAX_PHOTO_SLOTS - reversedNames.length).fill(""));
+        block.photoCaptions = reversedCaptions.concat(Array(MAX_PHOTO_SLOTS - reversedCaptions.length).fill(""));
         state.activeBlockId = block.id;
         renderPhotoLibrary();
         renderAddedBlocks();
         render(true);
         els.status.textContent = "写真の上下の順番を逆にしました";
+        return;
+      }
+      const removePhotoButton = event.target.closest("[data-remove-block-photo]");
+      if (removePhotoButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        const [indexText, photoIndexText] = removePhotoButton.dataset.removeBlockPhoto.split(":");
+        const block = state.extraBlocks[Number(indexText)];
+        const photoIndex = Number(photoIndexText);
+        if (!block) return;
+        const urls = Array.isArray(block.photoUrls) ? block.photoUrls : [];
+        const selectedIndexes = urls.map((url, index) => String(url || "").trim() ? index : -1).filter((index) => index >= 0);
+        const position = selectedIndexes.indexOf(photoIndex);
+        if (position < 0) return;
+        const compactValues = (values, fallback = "") => selectedIndexes
+          .filter((index) => index !== photoIndex)
+          .map((index) => values?.[index] ?? fallback)
+          .concat(Array(MAX_PHOTO_SLOTS).fill(fallback))
+          .slice(0, MAX_PHOTO_SLOTS);
+        block.photoUrls = compactValues(urls);
+        block.photoNames = compactValues(Array.isArray(block.photoNames) ? block.photoNames : []);
+        block.photoCaptions = compactValues(Array.isArray(block.photoCaptions) ? block.photoCaptions : []);
+        const settings = ensurePhotoSettings(block);
+        block.photoSettings = selectedIndexes
+          .filter((index) => index !== photoIndex)
+          .map((index) => settings[index] || { x: 50, y: 50, zoom: 100, fit: "contain" })
+          .concat(Array(3).fill(null).map(() => ({ x: 50, y: 50, zoom: 100, fit: "contain" })))
+          .slice(0, 3);
+        block.photoCount = Math.max(1, selectedIndexes.length - 1);
+        state.activeBlockId = block.id;
+        renderPhotoLibrary();
+        renderAddedBlocks();
+        render(true);
+        els.status.textContent = `写真${photoIndex + 1}を削除しました`;
         return;
       }
       const resetPhotoButton = event.target.closest("[data-reset-block-photo]");
@@ -11447,11 +11756,11 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
       }
       if (!target.append && slotIndex >= blockPhotoCount(block)) return;
       block.photoUrls = Array.isArray(block.photoUrls) ? block.photoUrls : [];
-      block.photoUrls = block.photoUrls.concat(Array(60 - block.photoUrls.length).fill("")).slice(0, 60);
+      block.photoUrls = block.photoUrls.concat(Array(MAX_PHOTO_SLOTS - block.photoUrls.length).fill("")).slice(0, MAX_PHOTO_SLOTS);
       block.photoCaptions = Array.isArray(block.photoCaptions) ? block.photoCaptions : [];
-      block.photoCaptions = block.photoCaptions.concat(Array(60 - block.photoCaptions.length).fill("")).slice(0, 60);
+      block.photoCaptions = block.photoCaptions.concat(Array(MAX_PHOTO_SLOTS - block.photoCaptions.length).fill("")).slice(0, MAX_PHOTO_SLOTS);
       block.photoNames = Array.isArray(block.photoNames) ? block.photoNames : [];
-      block.photoNames = block.photoNames.concat(Array(60 - block.photoNames.length).fill("")).slice(0, 60);
+      block.photoNames = block.photoNames.concat(Array(MAX_PHOTO_SLOTS - block.photoNames.length).fill("")).slice(0, MAX_PHOTO_SLOTS);
       ensurePhotoSettings(block);
       state.activeBlockId = block.id;
       try {
@@ -11610,12 +11919,12 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         block.text = parts.slice(0, textPartCount(block)).filter(Boolean).join("\n\n");
       } else if (path === "photoColumns") {
         block.photoColumns = [1, 2, 3].includes(Number(input.value)) ? Number(input.value) : 1;
-        block.photoRows = Math.min(20, Math.max(1, blockPhotoRows(block)));
+        block.photoRows = Math.min(MAX_PHOTO_ROWS, Math.max(1, blockPhotoRows(block)));
         block.photoCount = Math.min(blockPhotoCapacity(block), Math.max(1, (block.photoUrls || []).filter(Boolean).length || block.photoCount || 1));
         renderAddedBlocks();
         render(true);
       } else if (path === "photoRows") {
-        block.photoRows = Math.min(20, Math.max(1, Number(input.value) || 1));
+        block.photoRows = Math.min(MAX_PHOTO_ROWS, Math.max(1, Number(input.value) || 1));
         block.photoCount = Math.min(blockPhotoCapacity(block), Math.max(1, (block.photoUrls || []).filter(Boolean).length || block.photoCount || 1));
         renderAddedBlocks();
         render(true);
@@ -11627,6 +11936,10 @@ styles.css、page-*.html、images フォルダー、files フォルダーも同�
         block.showHeading = input.checked;
       } else if (path === "showText") {
         block.showText = input.checked;
+      } else if (path === "showPdfTitle") {
+        block.showPdfTitle = input.checked;
+      } else if (path === "showPdfDescription") {
+        block.showPdfDescription = input.checked;
       } else if (path === "pdfThumbSize") {
         block.pdfThumbSize = pdfThumbSize({ pdfThumbSize: input.value });
         renderAddedBlocks();
